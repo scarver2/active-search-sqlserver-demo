@@ -17,6 +17,9 @@ jobs:
       - name: Set up mise toolchain
         uses: jdx/mise-action@v5
 
+      - name: Install FreeTDS build headers
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends freetds-dev
+
       - name: Install dependencies
         run: mise exec -- bundle install
 
@@ -36,6 +39,9 @@ jobs:
 
       - name: Set up mise toolchain
         uses: jdx/mise-action@v5
+
+      - name: Install FreeTDS build headers
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends freetds-dev
 
       - name: Install dependencies
         run: mise exec -- bundle install
@@ -62,6 +68,9 @@ jobs:
 
       - name: Set up mise toolchain
         uses: jdx/mise-action@v5
+
+      - name: Install FreeTDS build headers
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends freetds-dev
 
       - name: Install dependencies
         run: mise exec -- bundle install
