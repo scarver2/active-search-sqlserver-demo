@@ -77,3 +77,19 @@ jobs:
 
       - name: Run the SQL Server integration suite
         run: bin/test
+
+  image-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the verification image
+        run: docker build --pull --tag sqlserver-demo-ci .
+      - name: Verify the native client offline
+        run: |
+          docker run --rm --network none --entrypoint bundle sqlserver-demo-ci \
+            exec ruby -e 'abort "Ruby #{RUBY_VERSION}" unless RUBY_VERSION == "4.1.0"; require "tiny_tds"; puts TinyTds::VERSION'
